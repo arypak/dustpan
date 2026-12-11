@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (2026-12-11)
 
 Dustpan speaks 11 languages.
 

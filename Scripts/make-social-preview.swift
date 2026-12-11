@@ -65,7 +65,7 @@ let tagline = NSAttributedString(string: "See what's filling your Mac,\nthen swe
 ])
 tagline.draw(in: NSRect(x: 76, y: 168, width: 500, height: 100))
 
-let footer = NSAttributedString(string: "Free & open source · Mac app + CLI · English & Türkçe", attributes: [
+let footer = NSAttributedString(string: "Free & open source · Mac app + CLI · 11 languages", attributes: [
     .font: NSFont.systemFont(ofSize: 21, weight: .medium), .foregroundColor: color(0xFFFFFF, 0.82),
 ])
 footer.draw(at: NSPoint(x: 76, y: 92))

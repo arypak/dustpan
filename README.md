@@ -6,11 +6,15 @@
 
 <p align="center">
   See what's filling your Mac, then sweep it into the Trash.<br>
-  A native macOS app and command-line tool. Free and open source.
+  A native macOS app and command-line tool in 11 languages. Free and open source.
 </p>
 
 <p align="center">
   <a href="https://github.com/arypak/dustpan/actions/workflows/ci.yml"><img src="https://github.com/arypak/dustpan/actions/workflows/ci.yml/badge.svg" alt="CI status"></a>
+</p>
+
+<p align="center">
+  <a href="#languages">English · Deutsch · Español · Français · Italiano · Português · Türkçe · Русский · 日本語 · 简体中文 · 한국어</a>
 </p>
 
 <p align="center">

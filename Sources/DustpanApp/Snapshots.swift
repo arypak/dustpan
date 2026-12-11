@@ -62,6 +62,8 @@ enum Snapshots {
         capture(NSApp.windows.first { $0.isSheet }, to: directory.appendingPathComponent("confirm\(suffix).png"))
         model.sheet = nil
         model.selection.removeAll()
+        // AppKit ignores a quit while a sheet is still on its way out.
+        try? await Task.sleep(for: .seconds(1))
         NSApp.terminate(nil)
     }
 

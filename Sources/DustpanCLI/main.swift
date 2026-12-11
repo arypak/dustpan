@@ -3,70 +3,54 @@ import DustpanCore
 import Foundation
 
 func usage() -> String {
-    switch Localization.language {
-    case .english:
-        """
-        \(Style.bold("dustpan")) \(Dustpan.version): see what's filling your Mac, then sweep it into the Trash.
+    // Commands and flags stay as they are typed; what they do is translated.
+    typealias Line = (left: String, right: String)
+    let commands: [Line] = [
+        ("dustpan [scan]", L("Show what's taking space (the default)")),
+        ("dustpan clean <\(L("id"))>... [\(L("flags"))]", L("Move what those rules found to the Trash")),
+        ("dustpan rules", L("List every rule Dustpan knows")),
+        ("dustpan help | --version", ""),
+    ]
+    let sections: [(title: String, lines: [Line])] = [
+        (L("SCAN"), [
+            ("--all", L("List every item inside each finding, risky ones included")),
+            ("--json", L("Machine-readable output")),
+            ("--roots <\(L("dir")),\(L("dir"))>", L("Where to look for build folders like node_modules")
+                + "\n" + L("(default: %@)", "~/Desktop, ~/Documents, ~/Developer, ~/Code…")),
+        ]),
+        (L("CLEAN"), [
+            ("--safe", L("Everything marked SAFE")),
+            ("--older-than <\(L("days"))>", L("Only items untouched for this many days")),
+            ("--dry-run", L("Show what would move, move nothing")),
+            ("-y, --yes", L("Don't ask for confirmation")),
+        ]),
+        (L("RULES"), [
+            ("--markdown", L("Print the rules as a Markdown table")),
+        ]),
+        (L("EVERYWHERE"), [
+            ("--lang <\(L("code"))>", L("Language (default: your system's)")
+                + "\n" + Language.allCases.map(\.rawValue).joined(separator: ", ")),
+            ("--no-color", L("Plain text, no colours")),
+        ]),
+    ]
 
-        \(Style.bold("USAGE"))
-          dustpan [scan]                 Show what's taking space (the default)
-          dustpan clean <id>... [flags]  Move what those rules found to the Trash
-          dustpan rules                  List every rule Dustpan knows
-          dustpan help | --version
-
-        \(Style.bold("SCAN"))
-          --all                 List every item inside each finding, risky ones included
-          --json                Machine-readable output
-          --roots <dir,dir>     Where to look for build folders like node_modules
-                                (default: ~/Desktop, ~/Documents, ~/Developer, ~/Code…)
-
-        \(Style.bold("CLEAN"))
-          --safe                Everything marked SAFE
-          --older-than <days>   Only items untouched for this many days
-          --dry-run             Show what would move, move nothing
-          -y, --yes             Don't ask for confirmation
-
-        \(Style.bold("RULES"))
-          --markdown            Print the rules as a Markdown table
-
-        \(Style.bold("EVERYWHERE"))
-          --lang <en|tr>        Language (default: your system's)
-          --no-color            Plain text, no colours
-
-        Dustpan never deletes anything. It moves things to the Trash; you empty it when you're sure.
-        """
-    case .turkish:
-        """
-        \(Style.bold("dustpan")) \(Dustpan.version): Mac'ini neyin doldurduğunu gör, sonra Çöp Sepetine süpür.
-
-        \(Style.bold("KULLANIM"))
-          dustpan [scan]                       Yer kaplayanları göster (varsayılan)
-          dustpan clean <kimlik>... [seçenek]  Bu kuralların bulduklarını Çöp Sepetine taşı
-          dustpan rules                        Bilinen tüm kuralları listele
-          dustpan help | --version
-
-        \(Style.bold("TARAMA"))
-          --all                    Riskli olanlar dahil, her bulgunun içindeki tüm öğeleri listele
-          --json                   Makinenin okuyabileceği çıktı
-          --roots <klasör,klasör>  node_modules gibi derleme klasörlerinin aranacağı yerler
-                                   (varsayılan: ~/Desktop, ~/Documents, ~/Developer, ~/Code…)
-
-        \(Style.bold("TEMİZLİK"))
-          --safe                   GÜVENLİ işaretli her şey
-          --older-than <gün>       Yalnızca bu kadar gündür dokunulmamış öğeler
-          --dry-run                Neyin taşınacağını göster, hiçbir şeyi taşıma
-          -y, --yes                Onay sorma
-
-        \(Style.bold("KURALLAR"))
-          --markdown               Kuralları Markdown tablosu olarak yazdır
-
-        \(Style.bold("HER YERDE"))
-          --lang <en|tr>           Dil (varsayılan: sistem dilin)
-          --no-color               Renksiz düz metin
-
-        Dustpan hiçbir şeyi silmez. Her şeyi Çöp Sepetine taşır; emin olduğunda sen boşaltırsın.
-        """
+    func block(_ lines: [Line], width: Int) -> [String] {
+        lines.flatMap { line -> [String] in
+            let notes = line.right.split(separator: "\n", omittingEmptySubsequences: false).map(String.init)
+            let first = notes[0].isEmpty ? line.left : line.left.padded(to: width) + notes[0]
+            return ["  " + first] + notes.dropFirst().map { "  " + String(repeating: " ", count: width) + $0 }
+        }
     }
+
+    let commandWidth = (commands.map(\.left.visibleWidth).max() ?? 0) + 2
+    let flagWidth = (sections.flatMap(\.lines).map(\.left.visibleWidth).max() ?? 0) + 3
+    var text = [Style.bold("dustpan") + " " + Dustpan.version + ": " + L("see what's filling your Mac, then sweep it into the Trash."), ""]
+    text += [Style.bold(L("USAGE"))] + block(commands, width: commandWidth)
+    for section in sections {
+        text += ["", Style.bold(section.title)] + block(section.lines, width: flagWidth)
+    }
+    text += ["", L("Dustpan never deletes anything. It moves things to the Trash; you empty it when you're sure.")]
+    return text.joined(separator: "\n")
 }
 
 // MARK: - Argument parsing
@@ -106,13 +90,13 @@ func expandPath(_ path: String) -> URL {
 }
 
 func count(_ number: Int) -> String {
-    number == 1 ? L("1 item") : L("%@ items", String(number))
+    L(number, one: "%@ item", other: "%@ items")
 }
 
 if takeFlag("--no-color") { Style.enabled = false }
 if let code = takeOption("--lang") {
-    guard let language = Language(rawValue: code.lowercased()) else {
-        printError(L("--lang takes en or tr."))
+    guard let language = Language(code: code) else {
+        printError(L("--lang takes one of: %@.", Language.allCases.map(\.rawValue).joined(separator: ", ")))
         exit(64)
     }
     Localization.language = language
@@ -213,7 +197,7 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
         guard !group.isEmpty else { continue }
         let total = group.reduce(0) { $0 + $1.bytes }
         let title = Style.safety(safety, Style.bold(Localization.uppercased(safety.title)))
-            + "  " + Style.dim(Localization.lowercased(safety.explanation))
+            + "  " + Style.dim(safety.explanation)
         print()
         print(" " + title.padded(to: idWidth + nameWidth + 2) + Style.bold(Format.bytes(total)).leftPadded(to: sizeWidth))
         for finding in group {
@@ -264,10 +248,8 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
         print(" " + L("The Trash already holds %@; empty it in Finder to get that space back.", Format.bytes(trash)))
     }
     let rootList = roots.map { Format.path($0) }.joined(separator: ", ")
-    let seconds = String(format: "%.1f", report.duration)
     print(Style.dim(" " + L("Looked for build folders in %@. Scanned in %@ s.",
-                            rootList.isEmpty ? L("no folders") : rootList,
-                            Localization.language == .turkish ? seconds.replacingOccurrences(of: ".", with: ",") : seconds)))
+                            rootList.isEmpty ? L("no folders") : rootList, Format.decimal(report.duration))))
     print()
     var suggestions: [(String, String)] = []
     if safe > 0 {
@@ -381,7 +363,9 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
                 if isYes(readLine()) { chosen.append(target) }
             }
         } else {
-            print(" " + Style.yellow(L("Review items need you to confirm each one in a terminal, so %@ were skipped.", count(items.count))))
+            print(" " + Style.yellow(L(items.count,
+                one: "Review items need you to confirm each one in a terminal, so %@ item was skipped.",
+                other: "Review items need you to confirm each one in a terminal, so %@ items were skipped.")))
         }
     }
 
@@ -400,7 +384,8 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
         print(" " + Style.yellow(L("Quit these first:")) + " " + quitList.joined(separator: ", "))
     }
     if dryRun {
-        print(" " + L("Dry run: %@ items, %@. Nothing was moved.", String(chosen.count), Format.bytes(total)) + "\n")
+        print(" " + L(chosen.count, one: "Dry run: %@ item, %@. Nothing was moved.",
+                      other: "Dry run: %@ items, %@. Nothing was moved.", Format.bytes(total)) + "\n")
         return
     }
     if !assumeYes {
@@ -408,7 +393,8 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
             printError(L("not a terminal, so I can't ask. Pass --yes to confirm."))
             exit(1)
         }
-        print(" " + L("Move %@ items (%@) to the Trash? [y/N]", String(chosen.count), Style.bold(Format.bytes(total))) + " ", terminator: "")
+        print(" " + L(chosen.count, one: "Move %@ item (%@) to the Trash? [y/N]",
+                      other: "Move %@ items (%@) to the Trash? [y/N]", Style.bold(Format.bytes(total))) + " ", terminator: "")
         guard isYes(readLine()) else {
             print(" " + L("Nothing moved.") + "\n")
             return
@@ -417,7 +403,8 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
 
     let result = Cleaner().clean(chosen)
     print()
-    print(" " + Style.green(L("Moved %@ items (%@) to the Trash.", String(result.moved.count), Format.bytes(result.movedBytes))))
+    print(" " + Style.green(L(result.moved.count, one: "Moved %@ item (%@) to the Trash.",
+                              other: "Moved %@ items (%@) to the Trash.", Format.bytes(result.movedBytes))))
     for failure in result.failures {
         print(" " + Style.red("✗ ") + Format.path(failure.target.url) + Style.dim(": " + failure.reason))
     }
@@ -428,7 +415,8 @@ func printReport(_ report: ScanReport, showAll: Bool, roots: [URL]) {
 }
 
 func isYes(_ answer: String?) -> Bool {
-    ["y", "yes", "e", "evet"].contains((answer ?? "").trimmingCharacters(in: .whitespaces).lowercased())
+    let answer = (answer ?? "").trimmingCharacters(in: .whitespaces).lowercased()
+    return (["y", "yes"] + Localization.language.yesWords).contains(answer)
 }
 
 /// Apps with a Dock icon that are open right now.
@@ -461,6 +449,7 @@ func runningApps() -> [RunningApp] {
         }
         return
     }
+    let badgeWidth = (Safety.allCases.map { Localization.uppercased($0.title).visibleWidth }.max() ?? 8) + 2
     for category in Category.allCases {
         print()
         print(" " + Style.bold(category.title))
@@ -472,10 +461,11 @@ func runningApps() -> [RunningApp] {
             case .manual: cleanup = Style.dim("  " + L("in:") + " " + (rule.cleanup.localizedSteps ?? ""))
             }
             print("   " + Style.cyan(rule.id).padded(to: 26)
-                + Style.safety(rule.safety, Localization.uppercased(rule.safety.title)).padded(to: 10) + rule.name + cleanup)
+                + Style.safety(rule.safety, Localization.uppercased(rule.safety.title)).padded(to: badgeWidth) + rule.name + cleanup)
         }
     }
     print()
-    print(Style.dim(" " + L("%@ rules. Details for each: dustpan scan --all", String(Catalog.rules.count))))
+    print(Style.dim(" " + L(Catalog.rules.count, one: "%@ rule. Details for each: dustpan scan --all",
+                            other: "%@ rules. Details for each: dustpan scan --all")))
     print()
 }

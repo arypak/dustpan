@@ -31,23 +31,44 @@ enum AppearancePreference: String, CaseIterable, Identifiable {
     }
 }
 
-enum LanguagePreference: String, CaseIterable, Identifiable {
+enum LanguagePreference: Hashable, Identifiable {
     case system
-    case english = "en"
-    case turkish = "tr"
+    case fixed(Language)
+
+    static var allCases: [LanguagePreference] { [.system] + Language.allCases.map(LanguagePreference.fixed) }
+
+    /// From what `rawValue` saved: "system" or a language code.
+    init?(rawValue: String) {
+        if rawValue == "system" {
+            self = .system
+        } else if let language = Language(rawValue: rawValue) {
+            self = .fixed(language)
+        } else {
+            return nil
+        }
+    }
+
+    var rawValue: String {
+        switch self {
+        case .system: "system"
+        case .fixed(let language): language.rawValue
+        }
+    }
 
     var id: String { rawValue }
 
     var title: String {
         switch self {
         case .system: L("System")
-        case .english: Language.english.nativeName
-        case .turkish: Language.turkish.nativeName
+        case .fixed(let language): language.nativeName
         }
     }
 
     var language: Language {
-        Language(rawValue: rawValue) ?? .system
+        switch self {
+        case .system: .system
+        case .fixed(let language): language
+        }
     }
 }
 
@@ -127,7 +148,7 @@ final class AppModel {
 
     private func applyLanguage() {
         // DUSTPAN_LANG lets screenshots use a fixed language without touching the saved choice.
-        let forced = ProcessInfo.processInfo.environment["DUSTPAN_LANG"].flatMap(Language.init(rawValue:))
+        let forced = ProcessInfo.processInfo.environment["DUSTPAN_LANG"].flatMap(Language.init(code:))
         Localization.language = forced ?? languagePreference.language
         language = Localization.language
     }

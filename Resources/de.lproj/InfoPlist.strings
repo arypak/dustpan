@@ -1,0 +1,5 @@
+/* German texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "Wenn ein Objekt dein Passwort braucht, bittet Dustpan den Finder, es für dich in den Papierkorb zu legen.";
+"NSDesktopFolderUsageDescription" = "Dustpan sucht in den Projekten auf deinem Schreibtisch nach Build-Ordnern wie node_modules. Es liest nur Größen, bis du es bittest, etwas zu bewegen.";
+"NSDocumentsFolderUsageDescription" = "Dustpan sucht in den Projekten in „Dokumente“ nach Build-Ordnern wie node_modules. Es liest nur Größen, bis du es bittest, etwas zu bewegen.";
+"NSDownloadsFolderUsageDescription" = "Dustpan sucht in „Downloads“ nach alten Installationsprogrammen. Es liest nur Größen, bis du es bittest, etwas zu bewegen.";

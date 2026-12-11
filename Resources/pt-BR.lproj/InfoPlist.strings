@@ -1,0 +1,5 @@
+/* Brazilian Portuguese texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "Quando um item precisa da sua senha para ser movido, o Dustpan pede ao Finder para movê-lo para o Lixo por você.";
+"NSDesktopFolderUsageDescription" = "O Dustpan procura pastas de build como node_modules nos projetos da sua Mesa. Ele só lê tamanhos até você pedir para mover algo.";
+"NSDocumentsFolderUsageDescription" = "O Dustpan procura pastas de build como node_modules nos projetos em Documentos. Ele só lê tamanhos até você pedir para mover algo.";
+"NSDownloadsFolderUsageDescription" = "O Dustpan procura instaladores antigos em Downloads. Ele só lê tamanhos até você pedir para mover algo.";

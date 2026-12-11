@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased
+
+Dustpan speaks 11 languages.
+
+- English, Deutsch, Español, Français, Italiano, Português (Brasil), Türkçe, Русский, 日本語, 简体中文 and 한국어,
+  in the app, the command line and macOS's permission prompts. Only English and Turkish have been read by a
+  native speaker so far: corrections are welcome.
+- Sizes and dates are written the way macOS writes them in each language (11,4 Go, vor 3 Wochen), and the Trash,
+  System Settings and Full Disk Access go by the names macOS gives them.
+- Counted texts use each language's plural forms, so Russian reads 1 объект, 2 объекта, 5 объектов; English no
+  longer says "1 items".
+- The command line lines up Chinese, Japanese and Korean text, and its help is translated too.
+- The hint above Move to Trash wraps instead of cutting off "nothing is deleted".
+
 ## 0.1.1 (2026-11-10)
 
 Stricter about what counts as safe.

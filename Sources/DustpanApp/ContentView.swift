@@ -146,14 +146,16 @@ struct SelectionBar: View {
         let count = model.selectedTargets.count
         HStack(spacing: 14) {
             if count > 0 {
-                Text(count == 1 ? L("1 item selected") : L("%@ items selected", String(count)))
+                Text(L(count, one: "%@ item selected", other: "%@ items selected"))
                     .foregroundStyle(.secondary)
                 Button(L("Clear")) { model.selection.removeAll() }
                     .buttonStyle(.link)
             } else {
+                // Two lines if a language needs them: "nothing is deleted" must never be cut off.
                 Text(L("Tick what you want to sweep. Everything goes to the Trash, nothing is deleted."))
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             Spacer()
             if count > 0 {

@@ -1,0 +1,5 @@
+/* Italian texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "Quando un elemento richiede la tua password per essere spostato, Dustpan chiede al Finder di spostarlo nel Cestino per te.";
+"NSDesktopFolderUsageDescription" = "Dustpan cerca cartelle di build come node_modules nei progetti sulla Scrivania. Legge solo le dimensioni finché non gli chiedi di spostare qualcosa.";
+"NSDocumentsFolderUsageDescription" = "Dustpan cerca cartelle di build come node_modules nei progetti in Documenti. Legge solo le dimensioni finché non gli chiedi di spostare qualcosa.";
+"NSDownloadsFolderUsageDescription" = "Dustpan cerca vecchi programmi di installazione in Download. Legge solo le dimensioni finché non gli chiedi di spostare qualcosa.";

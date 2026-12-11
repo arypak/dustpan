@@ -1,0 +1,5 @@
+/* Simplified Chinese texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "当某个项目需要你的密码才能移动时，Dustpan 会请访达帮你把它移到废纸篓。";
+"NSDesktopFolderUsageDescription" = "Dustpan 会在“桌面”上的项目中查找 node_modules 等构建文件夹。在你要求移动任何东西之前，它只读取大小。";
+"NSDocumentsFolderUsageDescription" = "Dustpan 会在“文稿”中的项目里查找 node_modules 等构建文件夹。在你要求移动任何东西之前，它只读取大小。";
+"NSDownloadsFolderUsageDescription" = "Dustpan 会在“下载”中查找旧的安装器。在你要求移动任何东西之前，它只读取大小。";

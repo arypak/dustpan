@@ -45,7 +45,7 @@ and moves the ones you pick to the Trash.
 - **Knows what's open.** If a cache you picked belongs to an app that's running, Dustpan tells you to quit it first.
 - **Fast and quiet.** A full scan of a busy developer Mac takes a few seconds. No network, no telemetry,
   no background agent. It only reads until you ask it to move something.
-- **Speaks English and Turkish, light or dark.** It follows your system by default; change either in Settings.
+- **Speaks 11 languages, light or dark.** It follows your system by default; change either in Settings.
 
 <p align="center">
   <img src="docs/demo.gif" width="820" alt="Dustpan at work: the overview, a category that explains each item, selecting everything that grows back, confirming, and the result">
@@ -155,7 +155,7 @@ $ dustpan
 | `dustpan clean uv-cache node-modules --older-than 60` | Pick rules by id, optionally only items untouched for 60 days |
 | `dustpan clean large-apps` | Rules marked *Review* ask about each item separately, even with `--yes` |
 | `dustpan rules` | List every rule Dustpan knows |
-| `dustpan --lang tr` | Any command in Turkish (the default is your system language) |
+| `dustpan --lang de` | Any command in another language (the default is your system language) |
 
 Build folders such as `node_modules` are searched for in `~/Desktop`, `~/Documents`, `~/Developer`, `~/Code` and
 similar folders. Point it elsewhere with `--roots ~/work,~/oss`, or in the app's Settings.
@@ -255,18 +255,25 @@ The table comes from `dustpan rules --markdown`.
 
 ## Languages
 
-Dustpan speaks English and Türkçe. The app and the `dustpan` command follow your system language; switch in
-**Settings → General** or with `--lang en` / `--lang tr`. Sizes and dates follow the language too, so Turkish shows
-`11,4 GB` and `3 hafta önce`.
+Dustpan speaks English, Deutsch, Español, Français, Italiano, Português (Brasil), Türkçe, Русский, 日本語,
+简体中文 and 한국어. The app and the `dustpan` command follow your system language; switch in **Settings → General** or
+with `--lang` and a code: `en`, `de`, `es`, `fr`, `it`, `pt-BR`, `tr`, `ru`, `ja`, `zh-Hans`, `ko`. Sizes and dates are
+written the way macOS writes them in that language, so French shows `11,4 Go` and `il y a 3 semaines`, and the names of
+the Trash, System Settings and Full Disk Access match what macOS shows.
+
+Only the English and the Turkish have been read by a native speaker so far. If something reads wrong in your
+language, please open an issue or a pull request.
 
 <p align="center">
   <img src="docs/screenshots/overview-tr.png" width="620" alt="Dustpan's overview in Turkish">
 </p>
 
-Translations live in [`Sources/DustpanCore/Translations.swift`](Sources/DustpanCore/Translations.swift), keyed by
-the English text. `swift test` fails when a text has no translation, when a translation is no longer used, or when
-one loses a `%@` placeholder, so a new language can't silently fall behind. To add one, add a case to `Language` in
-[`Localization.swift`](Sources/DustpanCore/Localization.swift) and a table next to the Turkish one.
+Translations live in [`Sources/DustpanCore/Translations/`](Sources/DustpanCore/Translations), one table per
+language, keyed by the English text. Counted texts hold one form per plural category, such as Russian's
+`%@ объект|%@ объекта|%@ объектов`. `swift test` fails when a text has no translation, when a translation is no longer
+used, when one loses a `%@` placeholder or has the wrong number of forms, so a language can't silently fall behind.
+To add one, add a case to `Language` in [`Localization.swift`](Sources/DustpanCore/Localization.swift) and a table
+in that folder.
 
 ## Full Disk Access
 

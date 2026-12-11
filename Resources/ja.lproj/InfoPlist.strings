@@ -1,0 +1,5 @@
+/* Japanese texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "移動にパスワードが必要な項目は、Dustpan が Finder に頼んでゴミ箱に入れてもらいます。";
+"NSDesktopFolderUsageDescription" = "Dustpan はデスクトップ上のプロジェクトで node_modules などのビルドフォルダを探します。移動を頼まれるまでは、サイズを読むだけです。";
+"NSDocumentsFolderUsageDescription" = "Dustpan は書類フォルダ内のプロジェクトで node_modules などのビルドフォルダを探します。移動を頼まれるまでは、サイズを読むだけです。";
+"NSDownloadsFolderUsageDescription" = "Dustpan はダウンロードフォルダで古いインストーラを探します。移動を頼まれるまでは、サイズを読むだけです。";

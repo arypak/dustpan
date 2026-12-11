@@ -14,7 +14,7 @@ struct CategoryView: View {
                 HStack(alignment: .firstTextBaseline) {
                     VStack(alignment: .leading, spacing: 2) {
                         SizeText(bytes: model.bytes(in: category), font: .largeTitle.weight(.semibold))
-                        Text(items == 1 ? L("1 item") : L("%@ items", String(items)))
+                        Text(L(items, one: "%@ item", other: "%@ items"))
                             .foregroundStyle(.secondary)
                     }
                     Spacer()
@@ -117,7 +117,7 @@ private struct FindingSection: View {
                     withAnimation(.snappy) { model.toggleOpen(finding) }
                 } label: {
                     HStack(spacing: 4) {
-                        Text(L("%@ items", String(finding.targets.count)))
+                        Text(L(finding.targets.count, one: "%@ item", other: "%@ items"))
                         Image(systemName: "chevron.right")
                             .rotationEffect(.degrees(model.isOpen(finding) ? 90 : 0))
                     }

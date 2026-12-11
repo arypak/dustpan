@@ -1,0 +1,5 @@
+/* Russian texts for the permission prompts macOS shows. */
+"NSAppleEventsUsageDescription" = "Когда для перемещения объекта нужен ваш пароль, Dustpan просит Finder переместить его в Корзину за вас.";
+"NSDesktopFolderUsageDescription" = "Dustpan ищет папки сборки вроде node_modules в проектах на Рабочем столе. Он только читает размеры, пока вы не попросите что-то переместить.";
+"NSDocumentsFolderUsageDescription" = "Dustpan ищет папки сборки вроде node_modules в проектах в «Документах». Он только читает размеры, пока вы не попросите что-то переместить.";
+"NSDownloadsFolderUsageDescription" = "Dustpan ищет старые установщики в «Загрузках». Он только читает размеры, пока вы не попросите что-то переместить.";

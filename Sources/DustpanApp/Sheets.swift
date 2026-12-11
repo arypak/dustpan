@@ -27,7 +27,7 @@ struct ConfirmSheet: View {
                         Circle().fill(group.finding.rule.safety.color).frame(width: 8, height: 8)
                         Text(group.finding.rule.name)
                         if group.targets.count > 1 {
-                            Text(L("%@ items", String(group.targets.count))).foregroundStyle(.secondary)
+                            Text(L(group.targets.count, one: "%@ item", other: "%@ items")).foregroundStyle(.secondary)
                         }
                         Spacer()
                         SizeText(bytes: group.targets.reduce(0) { $0 + $1.bytes })
@@ -89,8 +89,7 @@ struct ResultSheet: View {
             }
 
             if !result.failures.isEmpty {
-                Text(result.failures.count == 1 ? L("1 item stayed where it was:")
-                     : L("%@ items stayed where they were:", String(result.failures.count)))
+                Text(L(result.failures.count, one: "%@ item stayed where it was:", other: "%@ items stayed where they were:"))
                     .font(.headline)
                 List(result.failures, id: \.target.id) { failure in
                     VStack(alignment: .leading, spacing: 2) {
